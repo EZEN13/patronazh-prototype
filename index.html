@@ -246,8 +246,11 @@ table.t tbody tr:hover td{background:var(--surface-2)}
 .sub{display:block;font-size:var(--fs-xs);color:var(--ink-3)}
 .who{display:flex;gap:var(--s3);align-items:center}
 .banner{margin-bottom:var(--s4)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);margin-bottom:var(--s4)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s3);margin-bottom:var(--s4)}
 .kpi{padding:var(--s4)}
+.rate{margin-top:var(--s3);padding:var(--s3);border:1px solid var(--line);border-radius:var(--r-sm)}
+.rate-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:var(--s2)}
+.week-nav{display:flex;align-items:center;gap:var(--s2);margin:var(--s2) 0}
 .kpi .k{font-size:var(--fs-xs);color:var(--ink-2)}
 .kpi .v{font-size:var(--fs-xl);font-weight:600;margin-top:var(--s1)}
 .kpi .g{font-size:var(--fs-xs);margin-top:2px;color:var(--ink-3)}
@@ -388,7 +391,7 @@ body.pinned .scen{left:calc(var(--rail-open) + 8px)}
 
 <script>
 /* ============ иконки: Lucide 0.460.0 (lucide-static, ISC) ============ */
-const LUCIDE={"arrow-right": "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>", "calendar-days": "<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "chevron-down": "<path d=\"m6 9 6 6 6-6\"/>", "chevron-left": "<path d=\"m15 18-6-6 6-6\"/>", "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/>", "clipboard-list": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>", "contact": "<path d=\"M16 2v2\"/><path d=\"M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\"/><path d=\"M8 2v2\"/><circle cx=\"12\" cy=\"11\" r=\"3\"/><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/>", "heart-handshake": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/><path d=\"M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66\"/><path d=\"m18 15-2-2\"/><path d=\"m15 18-2-2\"/>", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>", "locate-fixed": "<line x1=\"2\" x2=\"5\" y1=\"12\" y2=\"12\"/><line x1=\"19\" x2=\"22\" y1=\"12\" y2=\"12\"/><line x1=\"12\" x2=\"12\" y1=\"2\" y2=\"5\"/><line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\"/><circle cx=\"12\" cy=\"12\" r=\"7\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "map-pinned": "<path d=\"M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0\"/><circle cx=\"12\" cy=\"8\" r=\"2\"/><path d=\"M8.714 14h-3.71a1 1 0 0 0-.948.683l-2.004 6A1 1 0 0 0 3 22h18a1 1 0 0 0 .948-1.316l-2-6a1 1 0 0 0-.949-.684h-3.712\"/>", "menu": "<line x1=\"4\" x2=\"20\" y1=\"12\" y2=\"12\"/><line x1=\"4\" x2=\"20\" y1=\"6\" y2=\"6\"/><line x1=\"4\" x2=\"20\" y1=\"18\" y2=\"18\"/>", "panel-left-close": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"m16 15-3-3 3-3\"/>", "panel-left-open": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"m14 9 3 3-3 3\"/>", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>", "phone": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/>", "play": "<polygon points=\"6 3 20 12 6 21 6 3\"/>", "plus": "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>", "scroll-text": "<path d=\"M15 12h-5\"/><path d=\"M15 8h-5\"/><path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "sliders-horizontal": "<line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\"/><line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\"/><line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\"/><line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\"/><line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\"/><line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\"/><line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\"/><line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\"/><line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\"/>", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>", "user-round-plus": "<path d=\"M2 21a8 8 0 0 1 13.292-6\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M19 16v6\"/><path d=\"M22 19h-6\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"};
+const LUCIDE={"arrow-right": "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>", "calendar-days": "<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "chevron-down": "<path d=\"m6 9 6 6 6-6\"/>", "chevron-left": "<path d=\"m15 18-6-6 6-6\"/>", "chevron-right": "<path d=\"m9 18 6-6-6-6\"/>", "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/>", "clipboard-list": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>", "contact": "<path d=\"M16 2v2\"/><path d=\"M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\"/><path d=\"M8 2v2\"/><circle cx=\"12\" cy=\"11\" r=\"3\"/><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/>", "heart-handshake": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/><path d=\"M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66\"/><path d=\"m18 15-2-2\"/><path d=\"m15 18-2-2\"/>", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>", "locate-fixed": "<line x1=\"2\" x2=\"5\" y1=\"12\" y2=\"12\"/><line x1=\"19\" x2=\"22\" y1=\"12\" y2=\"12\"/><line x1=\"12\" x2=\"12\" y1=\"2\" y2=\"5\"/><line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\"/><circle cx=\"12\" cy=\"12\" r=\"7\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "map-pinned": "<path d=\"M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0\"/><circle cx=\"12\" cy=\"8\" r=\"2\"/><path d=\"M8.714 14h-3.71a1 1 0 0 0-.948.683l-2.004 6A1 1 0 0 0 3 22h18a1 1 0 0 0 .948-1.316l-2-6a1 1 0 0 0-.949-.684h-3.712\"/>", "menu": "<line x1=\"4\" x2=\"20\" y1=\"12\" y2=\"12\"/><line x1=\"4\" x2=\"20\" y1=\"6\" y2=\"6\"/><line x1=\"4\" x2=\"20\" y1=\"18\" y2=\"18\"/>", "panel-left-close": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"m16 15-3-3 3-3\"/>", "panel-left-open": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"m14 9 3 3-3 3\"/>", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>", "phone": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/>", "play": "<polygon points=\"6 3 20 12 6 21 6 3\"/>", "plus": "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>", "scroll-text": "<path d=\"M15 12h-5\"/><path d=\"M15 8h-5\"/><path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "sliders-horizontal": "<line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\"/><line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\"/><line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\"/><line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\"/><line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\"/><line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\"/><line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\"/><line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\"/><line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\"/>", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>", "user-round-plus": "<path d=\"M2 21a8 8 0 0 1 13.292-6\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M19 16v6\"/><path d=\"M22 19h-6\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"};
 const icon=(n,s=16,cls='')=>`<svg class="ic ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LUCIDE[n]||''}</svg>`;
 
 /* ============ округа Липецка: границы OpenStreetMap (ODbL), упрощены через Nominatim ============ */
@@ -429,25 +432,25 @@ CL:[
  {id:'cl-ershova',name:'Ершова Лидия Андреевна',age:88,contact:'сын, Антон',phone:'+7 900 000-00-16',address:'условный адрес',okrug:'sov',lat:52.6110,lng:39.5780,care:'Лежачая, нужен уход по выходным.',pets:false},
 ],
 CG:[
- P('c1','Петрова Ирина','ж',46,'sov',52.6165,39.5600,5,['sov','okt'],['day'],['stroke','lying','inject'],W6,8,20,6,4.9,false,true,'2026-11-12',{assign:[{req:'R-1031',client:'Ершова Л.',days:[6],from:9,to:15}]}),
+ P('c1','Петрова Ирина','ж',46,'sov',52.6165,39.5600,5,['sov','okt'],['day'],['stroke','lying','inject'],W6,8,20,6,4.9,false,true,'2026-11-12',{assign:[{req:'R-1031',client:'Ершова Л.',days:[6],from:9,to:15,start:'2026-11-08',end:null}]}),
  P('c2','Смирнова Ольга','ж',52,'sov',52.6025,39.4950,8,['sov','okt','prav'],['day'],['stroke','lying','dementia'],W6,8,19,4,4.7,false,true,'2026-11-05'),
  P('c3','Козлова Наталья','ж',39,'okt',52.5920,39.5600,5,['okt','sov'],['day','night'],['stroke','lying','dress'],W,8,18,2,4.6,true,true,'2026-10-30',{past:['cl-sokolova']}),
  P('c4','Волкова Елена','ж',58,'sov',52.6060,39.5900,5,['sov','okt'],['day'],['lying','dress'],W,8,16,9,4.8,false,true,'2026-11-20'),
  P('c5','Морозова Татьяна','ж',44,'sov',52.6095,39.5500,6,['sov','okt','prav'],['day','night'],['stroke','lying','inject'],W,8,20,5,4.5,false,false,'2026-11-18'),
- P('c6','Новикова Светлана','ж',50,'lev',52.5960,39.6600,8,['lev','sov'],['day'],['stroke','lying'],W,9,18,7,4.7,false,true,'2026-11-02',{assign:[{req:'R-1028',client:'Гусев П.',days:[1,2,3],from:9,to:14}]}),
+ P('c6','Новикова Светлана','ж',50,'lev',52.5960,39.6600,8,['lev','sov'],['day'],['stroke','lying'],W,9,18,7,4.7,false,true,'2026-11-02',{assign:[{req:'R-1028',client:'Гусев П.',days:[1,2,3],from:9,to:14,start:'2026-11-03',end:null}]}),
  P('c7','Фёдорова Галина','ж',61,'prav',52.6340,39.5400,10,['prav','sov','okt'],['live'],['stroke','lying','dementia'],ALL,0,24,12,4.9,false,true,'2026-11-14'),
- P('c8','Егорова Марина','ж',42,'okt',52.5850,39.5250,4,['okt'],['day'],['stroke','lying','dress'],W6,7,15,3,4.4,false,true,'2026-11-09',{past:['cl-belova'],assign:[{req:'R-1039',client:'Белова Н.',days:[1,2,3,4,5],from:8,to:14}]}),
+ P('c8','Егорова Марина','ж',42,'okt',52.5850,39.5250,4,['okt'],['day'],['stroke','lying','dress'],W6,7,15,3,4.4,false,true,'2026-11-09',{past:['cl-belova'],assign:[{req:'R-1039',client:'Белова Н.',days:[1,2,3,4,5],from:8,to:14,start:'2026-11-17',end:null}]}),
  P('c9','Павлова Людмила','ж',55,'prav',52.6375,39.6050,6,['prav'],['live'],['tube','lying','lift'],ALL,0,24,8,4.8,false,true,'2026-11-16'),
  P('c10','Николаева Анна','ж',35,'sov',52.6150,39.5850,4,['sov'],['day'],['stroke','lying','diabetes'],[2,3,4,5,6],8,18,3,4.6,false,true,'2026-11-21',{pending:{label:'Дни работы',from:'Вт–Сб',to:'Пн–Пт',patch:{'avail.days':[1,2,3,4,5]}}}),
  P('c11','Орлова Вера','ж',57,'lev',52.5850,39.6500,10,['lev','sov','okt'],['day'],['stroke','lying','lift'],W,8,18,10,4.8,false,true,'2026-09-29'),
- P('c12','Лебедев Сергей','м',48,'prav',52.6270,39.5900,12,['prav','sov','lev'],['night','live'],['tube','lying','lift'],ALL,0,24,6,4.7,true,true,'2026-11-11',{freeFrom:'10.12',assign:[{req:'R-1026',client:'Карпов В.',days:ALL,from:0,to:24}]}),
+ P('c12','Лебедев Сергей','м',48,'prav',52.6270,39.5900,12,['prav','sov','lev'],['night','live'],['tube','lying','lift'],ALL,0,24,6,4.7,true,true,'2026-11-11',{assign:[{req:'R-1026',client:'Карпов В.',days:ALL,from:0,to:24,start:'2026-10-01',end:'2026-12-09'}]}),
  P('c13','Захаров Андрей','м',41,'prav',52.6250,39.5550,7,['prav','sov'],['day','night'],['lying','lift','dementia'],W,9,21,5,4.5,false,true,'2026-11-03'),
  P('c14','Кузнецова Ольга','ж',49,'prav',52.6040,39.5150,4,['prav','sov'],['day'],['dementia','inject','diabetes'],W,9,18,7,4.9,false,false,'2026-10-15'),
 ],
 REQ:[
  {id:'R-1042',clientId:'cl-sokolova',start:'2026-12-01',days:[1,2,3,4,5],from:9,to:18,format:'day',skills:['stroke','lying'],gender:'ж',pets:true,prefs:{near:true,exp:3,nonSmoker:true},notes:'В квартире кошка.',status:'new',created:'2026-11-27T09:12',excluded:[]},
  {id:'R-1043',clientId:'cl-grig',start:'2026-12-03',days:[1,2,3,4,5,6,7],from:0,to:24,format:'live',skills:['tube','lying'],gender:'м',pets:false,prefs:{near:true,exp:0,nonSmoker:false},notes:'Семья просит сиделку-мужчину.',status:'new',created:'2026-11-26T16:40',excluded:[]},
- {id:'R-1044',clientId:'cl-tarasova',start:'2026-12-02',days:[1,3,5],from:10,to:16,format:'day',skills:['dementia'],gender:null,pets:false,prefs:{near:true,exp:2,nonSmoker:false},notes:'Присмотр и прогулки.',status:'matching',created:'2026-11-27T08:30',excluded:[],conflict:{cg:'c14',a:{req:'R-1047',client:'Ильина Р.',days:[1,3],from:12,to:17,isNew:true},by:'Смирнов Д. (координатор)',at:'10:41',done:false}},
+ {id:'R-1044',clientId:'cl-tarasova',start:'2026-12-02',days:[1,3,5],from:10,to:16,format:'day',skills:['dementia'],gender:null,pets:false,prefs:{near:true,exp:2,nonSmoker:false},notes:'Присмотр и прогулки.',status:'matching',created:'2026-11-27T08:30',excluded:[],conflict:{cg:'c14',a:{req:'R-1047',client:'Ильина Р.',days:[1,3],from:12,to:17,start:'2026-12-01',end:null,isNew:true},by:'Смирнов Д. (координатор)',at:'10:41',done:false}},
  {id:'R-1039',clientId:'cl-belova',start:'2026-11-17',days:[1,2,3,4,5],from:8,to:14,format:'day',skills:['lying','dress'],gender:null,pets:false,prefs:{near:true,exp:0,nonSmoker:false},notes:'',status:'assigned',assigned:'c8',assignedAt:'2026-11-14T15:20',created:'2026-11-13T11:05',excluded:[]},
  {id:'R-1045',clientId:'cl-medv',start:'2026-12-08',days:[],from:null,to:null,format:null,skills:['diabetes'],gender:null,pets:false,prefs:{near:true,exp:0,nonSmoker:false},notes:'Звонила жена, график уточняет у врача.',status:'new',created:'2026-11-27T09:50',excluded:[]},
  {id:'R-1036',clientId:'cl-ershova',start:'2026-11-08',days:[6],from:9,to:15,format:'day',skills:['lying'],gender:null,pets:false,prefs:{near:true,exp:0,nonSmoker:false},notes:'',status:'closed',assigned:'c1',assignedAt:'2026-11-06T12:00',created:'2026-11-05T10:00',excluded:[]},
@@ -465,7 +468,7 @@ seq:{req:1048,cl:1,cg:15},
 };}
 
 /* ============ хранение: в памяти + localStorage ============ */
-const STORE='vkr-podbor-v2';
+const STORE='vkr-podbor-v3';
 let DB;
 function load(){try{const s=localStorage.getItem(STORE);if(s){const d=JSON.parse(s);if(d&&d.CG&&d.REQ&&d.CL&&d.LOG&&d.seq){DB=d;return}}}catch(e){}DB=seed()}
 function persist(){try{localStorage.setItem(STORE,JSON.stringify(DB))}catch(e){}}
@@ -509,7 +512,11 @@ function missingFields(r){const cl=clientOf(r);return REQUIRED.filter(([k])=>{
   if(k==='skills')return !r.skills||!r.skills.length;
   if(k==='time')return r.from==null||r.to==null||r.from>=r.to;
   return !r[k]}).map(([k,l])=>({k,l}))}
-function overlaps(a,r){return a.req!==r.id&&a.days.some(d=>r.days.includes(d))&&a.from<r.to&&r.from<a.to}
+const datesMeet=(a,r)=>(!a.end||!r.start||a.end>=r.start)&&(!r.end||!a.start||r.end>=a.start);
+function overlaps(a,r){return a.req!==r.id&&datesMeet(a,r)&&a.days.some(d=>r.days.includes(d))&&a.from<r.to&&r.from<a.to}
+const addDay=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const period=a=>a.end?`${a.start?fdate(a.start)+'–':'до '}${fdate(a.end)}`:(a.start?`с ${fdate(a.start)}, без даты окончания`:'без даты окончания');
+function freeFromOf(c,r){const conf=c.assign.filter(a=>overlaps(a,r));if(!conf.length||conf.some(a=>!a.end))return null;return fdate(addDay(conf.map(a=>a.end).sort().pop(),1))}
 
 function evaluate(c,r){
   const cl=clientOf(r);const checks=[];
@@ -526,7 +533,7 @@ function evaluate(c,r){
   const md=r.days.filter(x=>!c.avail.days.includes(x)),tOk=c.avail.from<=r.from&&c.avail.to>=r.to;
   checks.push({k:'avail',label:'Доступность по графику',ok:!md.length&&tOk,why:(!md.length&&tOk)?`${daysTxt(r.days)}, ${hh(r.from)}–${hh(r.to)}`:[md.length?'не работает: '+md.map(x=>DAYS[x]).join(', '):'',!tOk?`работает ${hh(c.avail.from)}–${hh(c.avail.to)}`:''].filter(Boolean).join('; ')});
   const conf=c.assign.filter(a=>overlaps(a,r));
-  checks.push({k:'busy',label:'Нет пересечений с назначениями',ok:!conf.length,why:conf.length?'занят'+fem(c,'','а')+': '+conf.map(a=>`${a.req} (${a.client}), ${daysTxt(a.days)} ${hh(a.from)}–${hh(a.to)}`).join('; ')+(c.freeFrom?`, освободится ${c.freeFrom}`:''):'свободн'+fem(c,'ен','а')+' в эти часы'});
+  checks.push({k:'busy',label:'Нет пересечений с назначениями',ok:!conf.length,why:conf.length?'занят'+fem(c,'','а')+': '+conf.map(a=>`${a.req} (${a.client}), ${daysTxt(a.days)} ${hh(a.from)}–${hh(a.to)}, ${period(a)}`).join('; ')+(freeFromOf(c,r)?`, освободится ${freeFromOf(c,r)}`:''):'свободн'+fem(c,'ен','а')+' в эти часы'});
   if(r.excluded.includes(c.id))checks.push({k:'replaced',label:'Не снят с этой заявки',ok:false,why:'ранее снят'+fem(c,'','а')+' с этой заявки при замене'});
   const pass=checks.every(x=>x.ok);
   // пожелания
@@ -637,7 +644,7 @@ function renderHead(r){
   </div>
   <dl class="facts">
     <div><dt>Где</dt><dd>${m.includes('district')?need:esc(okrName(cl.okrug))}</dd></div>
-    <div><dt>Начало</dt><dd>${m.includes('start')?need:'с '+fdateL(r.start)}</dd></div>
+    <div><dt>Срок</dt><dd>${m.includes('start')?need:'с '+fdateL(r.start)+(r.end?' по '+fdateL(r.end):'')}</dd></div>
     <div><dt>График</dt><dd>${sched}</dd></div>
     <div><dt>Уход</dt><dd>${m.includes('skills')?need:r.skills.map(s=>SK[s].toLowerCase()).join(', ')}</dd></div>
     ${more?`<div><dt>Ещё</dt><dd>${more}</dd></div>`:''}
@@ -660,7 +667,7 @@ function renderList(r,res){
   if(locked)h+=`<div class="callout info">${icon('info')}<div>Заявка ${r.status==='closed'?'закрыта':'назначена'}, список для справки.${r.status==='assigned'?' Чтобы сменить сиделку, оформите замену.':''}</div></div>`;
   if(!res.ok.length&&res.diag){
     h+=`<div class="callout bad">${icon('triangle-alert')}<div><b>Подходящих сиделок нет.</b> Ни одна из ${res.total} не выполняет все обязательные условия. Сильнее всего ограничивают:</div></div>
-    <div class="diag">${res.diag.map(d=>`<div class="diag-row"><div class="l">${esc(d.lbl)}${d.only.length?`<small class="hit">Если обсудить с семьёй, подойдёт: ${d.only.map(x=>esc(short(x.c.name))+(x.c.freeFrom&&d.k==='busy'?` (свобод${fem(x.c,'ен','на')} с ${x.c.freeFrom})`:'')).join(', ')}</small>`:`<small>отсекает ${d.fail} из ${res.total}</small>`}</div><div class="diag-bar"><i style="width:${d.fail/res.total*100}%"></i></div><span class="xs muted">${d.fail}</span></div>`).join('')}</div>
+    <div class="diag">${res.diag.map(d=>`<div class="diag-row"><div class="l">${esc(d.lbl)}${d.only.length?`<small class="hit">Если обсудить с семьёй, подойдёт: ${d.only.map(x=>esc(short(x.c.name))+(d.k==='busy'&&freeFromOf(x.c,r)?` (свобод${fem(x.c,'ен','на')} с ${freeFromOf(x.c,r)})`:'')).join(', ')}</small>`:`<small>отсекает ${d.fail} из ${res.total}</small>`}</div><div class="diag-bar"><i style="width:${d.fail/res.total*100}%"></i></div><span class="xs muted">${d.fail}</span></div>`).join('')}</div>
     ${locked?'':`<button class="btn" data-a="cond-open">${icon('sliders-horizontal')}Ослабить условие</button>`}`;
   }
   res.ok.forEach((x,i)=>{const c=x.c;const open=S.sel===c.id;
@@ -755,6 +762,7 @@ function condFormHTML(r,form,opt={}){
       <div class="field" data-f="start"><label>Дата начала ${need}</label><input class="inp" type="date" value="${r.start||''}" data-a="f-set" data-k="start"></div>
       <div class="field" data-f="time"><label>Время ${need}</label><div class="loc-row"><select class="inp" data-a="f-set" data-k="from" data-num="1" aria-label="С">${hopt(r.from,H.slice(0,24))}</select><select class="inp" data-a="f-set" data-k="to" data-num="1" aria-label="До">${hopt(r.to,H.slice(1))}</select></div></div>
     </div>
+    <div class="field"><label>Дата окончания <span class="muted">если известна</span></label><input class="inp" type="date" value="${r.end||''}" min="${r.start||''}" data-a="f-set" data-k="end" style="width:180px"></div>
     <div class="field" data-f="format"><div class="lab">Формат работы ${need}</div><div class="seg">${Object.keys(FMT).map(f=>`<button type="button" class="${r.format===f?'on':''}" data-a="f-seg" data-k="format" data-v="${f}">${FMT_S[f]}</button>`).join('')}</div></div>
     <div class="field" data-f="days"><div class="lab">Дни недели ${need}</div><div class="days">${[1,2,3,4,5,6,7].map(d=>chip('days',d,DAYS[d],r.days.includes(d),1)).join('')}</div></div>
     <div class="field" data-f="skills"><div class="lab">Требования к уходу ${need}</div><div class="chips">${Object.entries(SK).map(([k,l])=>chip('skills',k,l,r.skills.includes(k))).join('')}</div></div>
@@ -834,11 +842,12 @@ async function assignGo(cid){
     $('#assign-foot').innerHTML=`<button class="btn" data-a="close">Закрыть</button><button class="btn pri" data-a="rematch-close">${icon('refresh-cw')}Обновить подбор</button>`;
     return;
   }
-  c.assign.push({req:r.id,client:short(clientOf(r).name),days:[...r.days],from:r.from,to:r.to,isNew:true});
+  c.assign.push({req:r.id,client:short(clientOf(r).name),days:[...r.days],from:r.from,to:r.to,start:r.start,end:r.end||null,isNew:true});
   r.status='assigned';r.assigned=cid;r.assignedAt=nowStr();
   log(r.id,`Назначен${fem(c,'','а')} ${short(c.name)} (кандидат №${rank}). Согласие клиента и сиделки получено`,{kind:'assign',rank});persist();
   const mins=Math.round((new Date(r.assignedAt)-new Date(r.created))/6e4);
   $('#v-res').innerHTML=`<div class="callout ok">${icon('check')}<div><b>Назначение сохранено.</b> Статус заявки «Назначена», занятость ${esc(short(c.name))} обновлена.${mins>0?` От регистрации до назначения ${mins<120?mins+' мин':Math.round(mins/60)+' ч'}.`:''}</div></div>`;
+  $('#v-res').insertAdjacentHTML('beforeend',`<div class="rate" id="rate"><div class="xs">Насколько понятны были объяснения рекомендаций по этой заявке?</div><div class="rate-row">${[1,2,3,4,5].map(n=>`<button class="btn sm" data-a="rate" data-v="${n}">${n}</button>`).join('')}<span class="xs muted">1 непонятно, 5 полностью понятно</span></div></div>`);
   $('#assign-foot').innerHTML=`<button class="btn" data-a="go-schedule">Открыть занятость</button><button class="btn pri" data-a="close">Готово</button>`;
   renderRail();
 }
@@ -884,15 +893,16 @@ function openCard(cid){
       <dt>Нагрузка</dt><dd>${loadH(c)} ч в неделю</dd>
     </dl>
     <h4 class="sec-t">Действующие назначения</h4>
-    ${c.assign.length?c.assign.map(a=>`<div class="li"><span>${a.req}, ${esc(a.client)}</span><span class="muted">${daysTxt(a.days)}, ${hh(a.from)}–${hh(a.to)}</span></div>`).join(''):'<p class="muted" style="margin:0">Нет назначений</p>'}
-    <h4 class="sec-t">Неделя</h4>
+    ${c.assign.length?c.assign.map(a=>`<div class="li"><span>${a.req}, ${esc(a.client)}</span><span class="muted">${daysTxt(a.days)}, ${hh(a.from)}–${hh(a.to)}<br>${period(a)}</span></div>`).join(''):'<p class="muted" style="margin:0">Нет назначений</p>'}
+    <h4 class="sec-t">Неделя ${fdate(S.week||mondayOf(TODAY_S))}–${fdate(addDay(S.week||mondayOf(TODAY_S),6))}</h4>
     <div class="card" style="overflow:hidden">${[1,2,3,4,5,6,7].map(d=>`<div style="display:grid;grid-template-columns:32px 1fr;gap:var(--s2);align-items:center;padding:6px var(--s2);border-bottom:1px solid var(--line)"><span class="xs muted">${DAYS[d]}</span>${track(c,d)}</div>`).join('')}</div>
   </div></div>
   <div class="df"><button class="btn" data-a="cg-edit" data-v="${c.id}">${icon('pencil')}Редактировать</button></div>`);
 }
-function track(c,d){
+const mondayOf=s=>{const d=new Date(s+'T12:00:00');const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d.toISOString().slice(0,10)};
+function track(c,d,ws){ws=ws||S.week||mondayOf(TODAY_S);const day=addDay(ws,d-1);
   const av=c.avail.days.includes(d)?`<div class="av" style="left:${c.avail.from/24*100}%;width:${(c.avail.to-c.avail.from)/24*100}%"></div>`:'';
-  const as=c.assign.filter(a=>a.days.includes(d)).map(a=>`<div class="as ${a.isNew?'new':''}" style="left:${a.from/24*100}%;width:${(a.to-a.from)/24*100}%" title="${a.req}, ${esc(a.client)}, ${hh(a.from)}–${hh(a.to)}">${esc(a.client)}</div>`).join('');
+  const as=c.assign.filter(a=>a.days.includes(d)&&(!a.start||a.start<=day)&&(!a.end||a.end>=day)).map(a=>`<div class="as ${a.isNew?'new':''}" style="left:${a.from/24*100}%;width:${(a.to-a.from)/24*100}%" title="${a.req}, ${esc(a.client)}, ${hh(a.from)}–${hh(a.to)}, ${period(a)}">${esc(a.client)}</div>`).join('');
   return `<div class="track">${av}${as}</div>`;
 }
 
@@ -960,7 +970,7 @@ function renderRequests(){
 }
 function openReqForm(clientId){
   const cl=clById(clientId);
-  S.draft={clientId:clientId||'',start:'',days:[],from:null,to:null,format:null,skills:[],gender:null,pets:cl?!!cl.pets:false,prefs:{near:true,exp:0,nonSmoker:false},notes:''};
+  S.draft={clientId:clientId||'',start:'',end:null,days:[],from:null,to:null,format:null,skills:[],gender:null,pets:cl?!!cl.pets:false,prefs:{near:true,exp:0,nonSmoker:false},notes:''};
   S.draftKind='req';
   openDrawer(`<div class="dh"><div><h3>Новая заявка</h3><p>Обязательные условия отсекают, пожелания упорядочивают. Неизвестное можно уточнить позже.</p></div><button class="btn ghost icon x" data-a="close" aria-label="Закрыть">${icon('x',18)}</button></div>
   <div class="db" id="req-body"></div>
@@ -1136,9 +1146,10 @@ function cgSave(){
 
 /* ============ занятость ============ */
 function renderSchedule(){
+  const ws=S.week||mondayOf(TODAY_S);S.week=ws;
   $('#view').innerHTML=`<div class="page">
-    <div class="page-h"><div><h1>Занятость</h1><div class="legend-row"><span><i class="sw" style="background:var(--ok-soft)"></i>доступна</span><span><i class="sw" style="background:var(--accent)"></i>назначение</span><span><i class="sw" style="background:var(--warn)"></i>новое за сегодня</span><span>шкала 0–24 ч</span></div></div></div>
-    <div class="card tw"><div class="sched"><div class="hd">Сиделка</div>${[1,2,3,4,5,6,7].map(d=>`<div class="hd">${DAYS[d]}</div>`).join('')}
+    <div class="page-h"><div><h1>Занятость</h1><div class="week-nav"><button class="btn icon sm" data-a="week" data-v="-7" aria-label="Предыдущая неделя">${icon('chevron-left',16)}</button><b>${fdate(ws)}–${fdate(addDay(ws,6))}</b><button class="btn icon sm" data-a="week" data-v="7" aria-label="Следующая неделя">${icon('chevron-right',16)}</button>${ws!==mondayOf(TODAY_S)?'<button class="btn sm ghost" data-a="week" data-v="0">Текущая неделя</button>':''}</div><div class="legend-row"><span><i class="sw" style="background:var(--ok-soft)"></i>доступна</span><span><i class="sw" style="background:var(--accent)"></i>назначение</span><span><i class="sw" style="background:var(--warn)"></i>новое за сегодня</span><span>шкала 0–24 ч, назначения показаны с учётом дат начала и окончания</span></div></div></div>
+    <div class="card tw"><div class="sched"><div class="hd">Сиделка</div>${[1,2,3,4,5,6,7].map(d=>`<div class="hd">${DAYS[d]} <span class="muted">${fdate(addDay(ws,d-1))}</span></div>`).join('')}
     ${DB.CG.map(c=>`<div class="nm" data-a="card" data-v="${c.id}"><span class="ava">${ini(c.name)}</span><div>${esc(short(c.name))}<span class="sub">${OKR[c.okrug]?.name||''}</span></div></div>${[1,2,3,4,5,6,7].map(d=>`<div>${track(c,d)}</div>`).join('')}`).join('')}
     </div></div></div>`;
 }
@@ -1151,11 +1162,13 @@ function renderLog(){
   const blocked=DB.LOG.filter(l=>l.kind==='blocked').length;
   const repl=DB.LOG.filter(l=>l.kind==='replace');
   const nA=assigns.length;
+  const rates=DB.LOG.filter(l=>l.kind==='rating').map(l=>l.val);const avgR=rates.length?rates.reduce((a,b)=>a+b,0)/rates.length:null;
   $('#view').innerHTML=`<div class="page">
     <div class="page-h"><div><h1>Журнал и показатели</h1><p>Переходы статусов, кандидаты, причины отказов и замен. Показатели считаются по журналу.</p></div></div>
     <div class="kpis">
       <div class="card kpi"><div class="k">Медианное время подбора</div><div class="v">${fms(med)} мс</div><div class="g ok">цель не дольше 5 с, подборов: ${matches.length}</div></div>
       <div class="card kpi"><div class="k">Выбор из первых трёх</div><div class="v">${nA?Math.round(top3/nA*100):0}%</div><div class="g ${nA&&top3/nA<.8?'warn':'ok'}">цель от 80%, назначений: ${nA}</div></div>
+      <div class="card kpi"><div class="k">Понятность рекомендаций</div><div class="v">${avgR==null?'—':avgR.toFixed(1).replace('.',',')+' из 5'}</div><div class="g ${avgR!=null&&avgR<4?'warn':avgR!=null?'ok':''}">цель от 4 из 5, оценок: ${rates.length}</div></div>
       <div class="card kpi"><div class="k">Пересекающихся назначений</div><div class="v">0</div><div class="g ok">предотвращено при проверке: ${blocked}</div></div>
       <div class="card kpi"><div class="k">Замен исполнителя</div><div class="v">${repl.length}</div><div class="g">по инициативе клиента: ${repl.filter(l=>l.byClient).length}</div></div>
     </div>
@@ -1214,7 +1227,9 @@ document.addEventListener('click',e=>{
     case'toggle-ex':S.showEx=!S.showEx;runLive();break;
     case'replace':openReplace();break;
     case'replace-go':replaceGo();break;
-    case'go-schedule':go('schedule');break;
+    case'go-schedule':{const rr=reqById(S.req);if(rr&&rr.start)S.week=mondayOf(rr.start);go('schedule');break}
+    case'rate':{const n=+v;log(S.req,`Оценка понятности рекомендаций: ${n} из 5`,{kind:'rating',val:n});persist();$('#rate').innerHTML=`<div class="xs" style="color:var(--ok)">Оценка ${n} из 5 сохранена в журнале</div>`;break}
+    case'week':S.week=v==='0'?mondayOf(TODAY_S):addDay(S.week||mondayOf(TODAY_S),+v);renderSchedule();break;
     case'tab':S.listTab=v;renderRequests();break;
     case'open-req':openReq(v);break;
     case'req-new':closeAll();openReqForm(v||'');break;
