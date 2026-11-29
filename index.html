@@ -121,7 +121,7 @@ fieldset:disabled{opacity:.55}
 .pill.clarify,.pill.warn{background:var(--warn-soft);color:var(--warn)}
 .pill.matching{background:var(--accent-soft);color:var(--accent-ink)}
 .pill.assigned,.pill.ok{background:var(--ok-soft);color:var(--ok)}
-.pill.closed{color:var(--ink-3)}
+.pill.closed,.pill.cancelled{color:var(--ink-3)}
 .ava{width:32px;height:32px;border-radius:50%;background:var(--sunk);color:var(--ink-2);display:grid;place-items:center;font-weight:600;font-size:var(--fs-xs);flex:none}
 .ava.lg{width:44px;height:44px;font-size:var(--fs-sm)}
 
@@ -222,6 +222,8 @@ fieldset:disabled{opacity:.55}
 .mk-c.sel{box-shadow:0 0 0 3px var(--ink);transform:scale(1.12)}
 .mk-x{width:12px;height:12px;background:var(--muted-pin);border:2px solid #fff;opacity:.85}
 .mk-n{width:14px;height:14px;background:var(--accent-2);border:2px solid #fff}
+.okr-label small{display:block;font-weight:400;font-size:11px;margin-top:2px}
+.okr-label.on{color:var(--accent-ink);font-weight:600}
 .okr-label{font:500 var(--fs-xs)/1 Onest,system-ui,sans-serif;color:var(--ink-3);white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none}
 .leaflet-tooltip{font:400 var(--fs-xs)/1.35 Onest,system-ui,sans-serif;border-radius:var(--r-sm);border:0;background:var(--ink);color:#fff;box-shadow:none;padding:6px var(--s2)}
 .leaflet-tooltip-top:before{border-top-color:var(--ink)}
@@ -248,6 +250,9 @@ table.t tbody tr:hover td{background:var(--surface-2)}
 .banner{margin-bottom:var(--s4)}
 .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s3);margin-bottom:var(--s4)}
 .kpi{padding:var(--s4)}
+.lnk{background:none;border:0;padding:0;margin-left:6px;color:var(--accent);font-size:var(--fs-xs);text-decoration:underline;text-underline-offset:2px}
+.log-d td{background:var(--surface-2)}
+.log-kv{grid-template-columns:180px 1fr;font-size:var(--fs-xs)}
 .rate{margin-top:var(--s3);padding:var(--s3);border:1px solid var(--line);border-radius:var(--r-sm)}
 .rate-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:var(--s2)}
 .week-nav{display:flex;align-items:center;gap:var(--s2);margin:var(--s2) 0}
@@ -441,7 +446,7 @@ CG:[
  P('c7','Фёдорова Галина','ж',61,'prav',52.6340,39.5400,10,['prav','sov','okt'],['live'],['stroke','lying','dementia'],ALL,0,24,12,4.9,false,true,'2026-11-14'),
  P('c8','Егорова Марина','ж',42,'okt',52.5850,39.5250,4,['okt'],['day'],['stroke','lying','dress'],W6,7,15,3,4.4,false,true,'2026-11-09',{past:['cl-belova'],assign:[{req:'R-1039',client:'Белова Н.',days:[1,2,3,4,5],from:8,to:14,start:'2026-11-17',end:null}]}),
  P('c9','Павлова Людмила','ж',55,'prav',52.6375,39.6050,6,['prav'],['live'],['tube','lying','lift'],ALL,0,24,8,4.8,false,true,'2026-11-16'),
- P('c10','Николаева Анна','ж',35,'sov',52.6150,39.5850,4,['sov'],['day'],['stroke','lying','diabetes'],[2,3,4,5,6],8,18,3,4.6,false,true,'2026-11-21',{pending:{label:'Дни работы',from:'Вт–Сб',to:'Пн–Пт',patch:{'avail.days':[1,2,3,4,5]}}}),
+ P('c10','Николаева Анна','ж',35,'sov',52.6150,39.5850,4,['sov'],['day'],['stroke','lying','diabetes'],[2,3,4,5,6],8,18,3,4.6,false,true,'2026-11-21'),
  P('c11','Орлова Вера','ж',57,'lev',52.5850,39.6500,10,['lev','sov','okt'],['day'],['stroke','lying','lift'],W,8,18,10,4.8,false,true,'2026-09-29'),
  P('c12','Лебедев Сергей','м',48,'prav',52.6270,39.5900,12,['prav','sov','lev'],['night','live'],['tube','lying','lift'],ALL,0,24,6,4.7,true,true,'2026-11-11',{assign:[{req:'R-1026',client:'Карпов В.',days:ALL,from:0,to:24,start:'2026-10-01',end:'2026-12-09'}]}),
  P('c13','Захаров Андрей','м',41,'prav',52.6250,39.5550,7,['prav','sov'],['day','night'],['lying','lift','dementia'],W,9,21,5,4.5,false,true,'2026-11-03'),
@@ -450,25 +455,25 @@ CG:[
 REQ:[
  {id:'R-1042',clientId:'cl-sokolova',start:'2026-12-01',days:[1,2,3,4,5],from:9,to:18,format:'day',skills:['stroke','lying'],gender:'ж',pets:true,prefs:{near:true,exp:3,nonSmoker:true},notes:'В квартире кошка.',status:'new',created:'2026-11-27T09:12',excluded:[]},
  {id:'R-1043',clientId:'cl-grig',start:'2026-12-03',days:[1,2,3,4,5,6,7],from:0,to:24,format:'live',skills:['tube','lying'],gender:'м',pets:false,prefs:{near:true,exp:0,nonSmoker:false},notes:'Семья просит сиделку-мужчину.',status:'new',created:'2026-11-26T16:40',excluded:[]},
- {id:'R-1044',clientId:'cl-tarasova',start:'2026-12-02',days:[1,3,5],from:10,to:16,format:'day',skills:['dementia'],gender:null,pets:false,prefs:{near:true,exp:2,nonSmoker:false},notes:'Присмотр и прогулки.',status:'matching',created:'2026-11-27T08:30',excluded:[],conflict:{cg:'c14',a:{req:'R-1047',client:'Ильина Р.',days:[1,3],from:12,to:17,start:'2026-12-01',end:null,isNew:true},by:'Смирнов Д. (координатор)',at:'10:41',done:false}},
+ {id:'R-1044',clientId:'cl-tarasova',start:'2026-12-02',days:[1,3,5],from:10,to:16,format:'day',skills:['dementia'],gender:null,pets:false,prefs:{near:true,exp:2,nonSmoker:false},notes:'Присмотр и прогулки.',status:'matching',created:'2026-11-27T08:30',excluded:[],conflict:{cg:'c14',a:{req:'R-1047',client:'Ильина Р.',days:[1,3],from:12,to:17,start:'2026-12-01',end:null,isNew:true},by:'Смирнов Д. (менеджер)',at:'10:41',done:false}},
  {id:'R-1039',clientId:'cl-belova',start:'2026-11-17',days:[1,2,3,4,5],from:8,to:14,format:'day',skills:['lying','dress'],gender:null,pets:false,prefs:{near:true,exp:0,nonSmoker:false},notes:'',status:'assigned',assigned:'c8',assignedAt:'2026-11-14T15:20',created:'2026-11-13T11:05',excluded:[]},
  {id:'R-1045',clientId:'cl-medv',start:'2026-12-08',days:[],from:null,to:null,format:null,skills:['diabetes'],gender:null,pets:false,prefs:{near:true,exp:0,nonSmoker:false},notes:'Звонила жена, график уточняет у врача.',status:'new',created:'2026-11-27T09:50',excluded:[]},
  {id:'R-1036',clientId:'cl-ershova',start:'2026-11-08',days:[6],from:9,to:15,format:'day',skills:['lying'],gender:null,pets:false,prefs:{near:true,exp:0,nonSmoker:false},notes:'',status:'closed',assigned:'c1',assignedAt:'2026-11-06T12:00',created:'2026-11-05T10:00',excluded:[]},
 ],
 LOG:[
- {t:'2026-11-13T11:05',req:'R-1039',ev:'Заявка зарегистрирована',who:'Координатор'},
- {t:'2026-11-13T11:06',req:'R-1039',ev:'Подбор выполнен: 3 кандидата',who:'Система',kind:'match',ms:0.4},
- {t:'2026-11-14T15:20',req:'R-1039',ev:'Назначена Егорова М. (кандидат №1)',who:'Координатор',kind:'assign',rank:1},
- {t:'2026-11-26T16:40',req:'R-1043',ev:'Заявка зарегистрирована',who:'Координатор'},
- {t:'2026-11-27T08:30',req:'R-1044',ev:'Заявка зарегистрирована',who:'Координатор'},
- {t:'2026-11-27T09:12',req:'R-1042',ev:'Заявка зарегистрирована',who:'Координатор'},
- {t:'2026-11-27T09:50',req:'R-1045',ev:'Заявка зарегистрирована, не хватает данных',who:'Координатор'},
+ {t:'2026-11-13T11:05',req:'R-1039',ev:'Заявка зарегистрирована',who:'Менеджер'},
+ {t:'2026-11-13T11:06',req:'R-1039',ev:'Подбор выполнен: 3 кандидата',who:'Система',kind:'match',ms:0.4,complete:true,det:{cond:'с 17.11; Пн–Пт 08:00–14:00; дневные смены; уход за лежачими, перевязки',rec:['1. Егорова М.','2. Волкова Е.','3. Козлова Н.'],ex:11,total:14,comply:true,complete:true,bad:0,lost:0}},
+ {t:'2026-11-14T15:20',req:'R-1039',ev:'Назначена Егорова М. (кандидат №1). Согласие клиента и сиделки получено',who:'Менеджер',kind:'assign',rank:1,consent:true},
+ {t:'2026-11-26T16:40',req:'R-1043',ev:'Заявка зарегистрирована',who:'Менеджер'},
+ {t:'2026-11-27T08:30',req:'R-1044',ev:'Заявка зарегистрирована',who:'Менеджер'},
+ {t:'2026-11-27T09:12',req:'R-1042',ev:'Заявка зарегистрирована',who:'Менеджер'},
+ {t:'2026-11-27T09:50',req:'R-1045',ev:'Заявка зарегистрирована, не хватает данных',who:'Менеджер'},
 ],
 seq:{req:1048,cl:1,cg:15},
 };}
 
 /* ============ хранение: в памяти + localStorage ============ */
-const STORE='vkr-podbor-v3';
+const STORE='vkr-podbor-v4';
 let DB;
 function load(){try{const s=localStorage.getItem(STORE);if(s){const d=JSON.parse(s);if(d&&d.CG&&d.REQ&&d.CL&&d.LOG&&d.seq){DB=d;return}}}catch(e){}DB=seed()}
 function persist(){try{localStorage.setItem(STORE,JSON.stringify(DB))}catch(e){}}
@@ -497,10 +502,10 @@ const fms=ms=>ms<1?ms.toFixed(2).replace('.',','):String(Math.round(ms));
 const nowStr=()=>{const d=new Date();const t=new Date(TODAY);t.setHours(d.getHours(),d.getMinutes());return t.toISOString().slice(0,16)};
 const getPath=(o,p)=>p.split('.').reduce((x,k)=>x==null?x:x[k],o);
 const setPath=(o,p,v)=>{const ks=p.split('.');const last=ks.pop();const t=ks.reduce((x,k)=>x[k]=x[k]||{},o);t[last]=v};
-function log(req,ev,extra={}){DB.LOG.push({t:nowStr(),req,ev,who:extra.who||'Координатор',...extra})}
+function log(req,ev,extra={}){DB.LOG.push({t:nowStr(),req,ev,who:extra.who||'Менеджер',...extra})}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2800)}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function verOf(c){if(c.pending)return'pending';if(!c.verified)return'overdue';return daysSince(c.verified)>30?'overdue':'ok'}
+function verOf(c){if(!c.verified)return'overdue';return daysSince(c.verified)>30?'overdue':'ok'}
 const skTxt=arr=>{const s=arr.map(k=>SK[k].toLowerCase()).join(', ');return s?s[0].toUpperCase()+s.slice(1):'—'};
 const loadH=c=>c.assign.reduce((s,a)=>s+a.days.length*(a.to-a.from),0);
 
@@ -518,6 +523,7 @@ const addDay=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);re
 const period=a=>a.end?`${a.start?fdate(a.start)+'–':'до '}${fdate(a.end)}`:(a.start?`с ${fdate(a.start)}, без даты окончания`:'без даты окончания');
 function freeFromOf(c,r){const conf=c.assign.filter(a=>overlaps(a,r));if(!conf.length||conf.some(a=>!a.end))return null;return fdate(addDay(conf.map(a=>a.end).sort().pop(),1))}
 
+function exReason(r,c){if(r.excluded&&r.excluded.includes(c.id))return (r.exReasons&&r.exReasons[c.id])||'ранее снят'+fem(c,'','а')+' с этой заявки при замене';const cl=clientOf(r);if(cl&&cl.notWith&&cl.notWith.includes(c.id))return 'клиент просил больше не назначать';return null}
 function evaluate(c,r){
   const cl=clientOf(r);const checks=[];
   const miss=r.skills.filter(s=>!c.skills.includes(s));
@@ -534,7 +540,7 @@ function evaluate(c,r){
   checks.push({k:'avail',label:'Доступность по графику',ok:!md.length&&tOk,why:(!md.length&&tOk)?`${daysTxt(r.days)}, ${hh(r.from)}–${hh(r.to)}`:[md.length?'не работает: '+md.map(x=>DAYS[x]).join(', '):'',!tOk?`работает ${hh(c.avail.from)}–${hh(c.avail.to)}`:''].filter(Boolean).join('; ')});
   const conf=c.assign.filter(a=>overlaps(a,r));
   checks.push({k:'busy',label:'Нет пересечений с назначениями',ok:!conf.length,why:conf.length?'занят'+fem(c,'','а')+': '+conf.map(a=>`${a.req} (${a.client}), ${daysTxt(a.days)} ${hh(a.from)}–${hh(a.to)}, ${period(a)}`).join('; ')+(freeFromOf(c,r)?`, освободится ${freeFromOf(c,r)}`:''):'свободн'+fem(c,'ен','а')+' в эти часы'});
-  if(r.excluded.includes(c.id))checks.push({k:'replaced',label:'Не снят с этой заявки',ok:false,why:'ранее снят'+fem(c,'','а')+' с этой заявки при замене'});
+  const exr=exReason(r,c);if(exr)checks.push({k:'replaced',label:'Не исключён по этой заявке',ok:false,why:exr});
   const pass=checks.every(x=>x.ok);
   // пожелания
   const soft=[];let score=0,max=0;
@@ -549,11 +555,21 @@ function evaluate(c,r){
   if(past){score+=25;soft.unshift({s:'ok',t:'Уже работал'+fem(c,'','а')+' с этим клиентом'})}
   const warns=[];const v=verOf(c);
   if(v==='overdue')warns.push(c.verified?`Карточка не проверялась ${daysSince(c.verified)} дн., уточните данные перед назначением`:'Карточка ни разу не проверялась');
-  if(v==='pending')warns.push('Сиделка прислала изменения, подбор идёт по одобренным данным');
   return {c,checks,pass,soft,warns,d,past,score:Math.min(100,Math.round(score/max*100))};
 }
 let LAST=null;
-function runMatch(r){
+// независимая проверка выдачи: те же правила, написанные отдельно, без ранжирования
+function hardOk(c,r){const cl=clientOf(r);if(!cl||cl.lat==null)return false;
+  return r.skills.every(s=>c.skills.includes(s))&&c.formats.includes(r.format)&&c.okrugs.includes(cl.okrug)&&km(c,cl)<=c.radius&&(!r.gender||c.g===r.gender)&&(!r.pets||c.pets)
+    &&r.days.every(d=>c.avail.days.includes(d))&&c.avail.from<=r.from&&c.avail.to>=r.to&&!c.assign.some(a=>overlaps(a,r))&&!exReason(r,c)}
+function audit(r,res){const ids=res.ok.map(x=>x.c.id);const should=DB.CG.filter(c=>hardOk(c,r)).map(c=>c.id);
+  return {comply:ids.every(id=>should.includes(id)),complete:should.every(id=>ids.includes(id)),bad:ids.filter(id=>!should.includes(id)).length,lost:should.filter(id=>!ids.includes(id)).length}}
+function condTxt(r){const cl=clientOf(r);const p=[r.prefs.near?'ближе к дому':'',r.prefs.exp?'опыт от '+r.prefs.exp+' '+yrs(r.prefs.exp):'',r.prefs.nonSmoker?'некурящая':''].filter(Boolean);
+  return [okrName(cl?.okrug),'с '+fdate(r.start)+(r.end?' по '+fdate(r.end):''),daysTxt(r.days)+' '+hh(r.from)+'–'+hh(r.to),FMT[r.format].toLowerCase(),r.skills.map(s=>SK[s].toLowerCase()).join(', '),r.gender?(r.gender==='ж'?'женщина':'мужчина'):'',r.pets?'животные в доме':''].filter(Boolean).join('; ')+(p.length?'. Пожелания: '+p.join(', '):'')}
+function logMatch(r,res,label){const a=audit(r,res);
+  log(r.id,`${label}: ${res.ok.length} кандидат${plural(res.ok.length)}`,{who:'Система',kind:'match',ms:res.ms,rematch:label!=='Подбор выполнен',complete:!missingFields(r).length,
+    det:{at:res.at,cond:condTxt(r),rec:res.ok.map((x,i)=>`${i+1}. ${short(x.c.name)}: ${x.score}%, ${fkm(x.d)}`),ex:res.ex.length,total:res.total,...a}})}
+function runMatch(r){const W0=new Date().toISOString();
   const t0=performance.now();
   const all=DB.CG.map(c=>evaluate(c,r));
   const ok=all.filter(x=>x.pass).sort((a,b)=>b.score-a.score||a.d-b.d);
@@ -568,7 +584,7 @@ function runMatch(r){
       return {k,lbl,fail:fail.length,only};
     }).filter(d=>d.fail).sort((a,b)=>b.only.length-a.only.length||b.fail-a.fail);
   }
-  LAST={req:r.id,ok,ex,diag,ms:performance.now()-t0,total:DB.CG.length};
+  LAST={req:r.id,ok,ex,diag,ms:performance.now()-t0,total:DB.CG.length,at:W0};
   return LAST;
 }
 
@@ -599,10 +615,10 @@ function go(v){S.view=v;closeAll();document.body.classList.remove('nav-open');re
 function render(){if(S.view!=='match')MAP=killMap(MAP);renderRail();({match:renderMatch,requests:renderRequests,clients:renderClients,caregivers:renderCaregivers,schedule:renderSchedule,log:renderLog})[S.view]();persist()}
 
 /* ============ экран подбора ============ */
-const ST={new:'Новая',clarify:'Нужно уточнить',matching:'Подбор',assigned:'Назначена',closed:'Закрыта'};
+const ST={new:'Новая',clarify:'Нужно уточнить',matching:'Подбор',assigned:'Назначена',closed:'Закрыта',cancelled:'Отменена'};
 function statusOf(r){if(r.status==='new'&&missingFields(r).length)return'clarify';return r.status}
-const isLocked=r=>r.status==='assigned'||r.status==='closed';
-let MAP=null,MLAYER=null;
+const isLocked=r=>r.status==='assigned'||r.status==='closed'||r.status==='cancelled';
+let MAP=null,MLAYER=null,OKR_LAYER=null;const OKR_LBL={};
 function killMap(m){if(!m)return null;try{m.off();m.stop();m.remove()}catch(e){}return null}
 
 function renderMatch(){
@@ -621,11 +637,11 @@ function renderMatch(){
   initMap();
   const m=missingFields(r);
   const res=m.length?null:runMatch(r);
-  if(res&&!r._logged&&!isLocked(r)){r._logged=true;log(r.id,`Подбор выполнен: ${res.ok.length} кандидат${plural(res.ok.length)}`,{who:'Система',kind:'match',ms:res.ms});if(r.status==='new')r.status='matching'}
+  if(res&&!r._logged&&!isLocked(r)){r._logged=true;logMatch(r,res,r._why||'Подбор выполнен');r._why=null;if(r.status==='new')r.status='matching'}
   renderHead(r);renderList(r,res);drawMap(r,res,true);renderCond(r);
 }
 function runLive(){const r=reqById(S.req);const res=missingFields(r).length?null:runMatch(r);
-  if(res&&!r._logged&&!isLocked(r)){r._logged=true;log(r.id,`Подбор выполнен: ${res.ok.length} кандидат${plural(res.ok.length)}`,{who:'Система',kind:'match',ms:res.ms});if(r.status==='new')r.status='matching'}
+  if(res&&!r._logged&&!isLocked(r)){r._logged=true;logMatch(r,res,r._why||'Подбор выполнен');r._why=null;if(r.status==='new')r.status='matching'}
   renderHead(r);renderList(r,res);drawMap(r,res,false);renderRail();persist()}
 
 function renderHead(r){
@@ -664,14 +680,14 @@ function renderList(r,res){
     return}
   let h=`<div class="lh"><div><h2>Кандидаты<span>${res.ok.length}</span></h2><p>Сначала обязательные условия, потом пожелания</p></div>
     <button class="btn ghost icon" data-a="rematch" title="Обновить подбор" aria-label="Обновить подбор">${icon('refresh-cw')}</button></div><div class="lb">`;
-  if(locked)h+=`<div class="callout info">${icon('info')}<div>Заявка ${r.status==='closed'?'закрыта':'назначена'}, список для справки.${r.status==='assigned'?' Чтобы сменить сиделку, оформите замену.':''}</div></div>`;
+  if(locked)h+=`<div class="callout info">${icon('info')}<div>Заявка ${r.status==='closed'?'закрыта':r.status==='cancelled'?'отменена':'назначена'}, список для справки.${r.status==='assigned'?' Чтобы сменить сиделку, оформите замену.':''}</div></div>`;
   if(!res.ok.length&&res.diag){
     h+=`<div class="callout bad">${icon('triangle-alert')}<div><b>Подходящих сиделок нет.</b> Ни одна из ${res.total} не выполняет все обязательные условия. Сильнее всего ограничивают:</div></div>
     <div class="diag">${res.diag.map(d=>`<div class="diag-row"><div class="l">${esc(d.lbl)}${d.only.length?`<small class="hit">Если обсудить с семьёй, подойдёт: ${d.only.map(x=>esc(short(x.c.name))+(d.k==='busy'&&freeFromOf(x.c,r)?` (свобод${fem(x.c,'ен','на')} с ${freeFromOf(x.c,r)})`:'')).join(', ')}</small>`:`<small>отсекает ${d.fail} из ${res.total}</small>`}</div><div class="diag-bar"><i style="width:${d.fail/res.total*100}%"></i></div><span class="xs muted">${d.fail}</span></div>`).join('')}</div>
     ${locked?'':`<button class="btn" data-a="cond-open">${icon('sliders-horizontal')}Ослабить условие</button>`}`;
   }
   res.ok.forEach((x,i)=>{const c=x.c;const open=S.sel===c.id;
-    const flag=x.warns.length?`<span class="flag warn">${icon('triangle-alert',14)}${verOf(c)==='pending'?'Есть неодобренные изменения':'Карточку пора проверить'}</span>`:x.past?`<span class="flag good">${icon('star',14)}Уже работал${fem(c,'','а')} с клиентом</span>`:'';
+    const flag=x.warns.length?`<span class="flag warn">${icon('triangle-alert',14)}Карточку пора проверить</span>`:x.past?`<span class="flag good">${icon('star',14)}Уже работал${fem(c,'','а')} с клиентом</span>`:'';
     h+=`<article class="cand ${open?'open':''}" id="cand-${c.id}">
       <button class="cand-h" data-a="cand-toggle" data-v="${c.id}" aria-expanded="${open}">
         <span class="rank ${i<3?'top':''}">${i+1}</span>
@@ -697,10 +713,10 @@ function renderList(r,res){
 const TILE_URL='https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const TILE_ATTR='&copy; участники <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 function okrFeatures(){return {type:'FeatureCollection',features:Object.entries(OKR_GEO).map(([k,rs])=>({type:'Feature',properties:{k},geometry:{type:'Polygon',coordinates:rs}}))}}
-function addBase(m,clientOkr){
+function addBase(m,clientOkr,main){
   L.tileLayer(TILE_URL,{maxZoom:19,attribution:TILE_ATTR}).addTo(m);
   const g=L.geoJSON(okrFeatures(),{interactive:false,style:f=>({color:f.properties.k===clientOkr?'#2F5D50':'#8B918D',weight:f.properties.k===clientOkr?2:1.2,opacity:.7,fillColor:'#2F5D50',fillOpacity:f.properties.k===clientOkr?.06:0})}).addTo(m);
-  Object.entries(OKR).forEach(([k,o])=>L.marker(o.label,{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<div class="okr-label">${o.name}</div>`,iconSize:[0,0]})}).addTo(m));
+  Object.entries(OKR).forEach(([k,o])=>{const lm=L.marker(o.label,{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<div class="okr-label">${o.name}</div>`,iconSize:[0,0]})}).addTo(m);if(main)OKR_LBL[k]=lm});
   return g;
 }
 function initMap(){
@@ -708,15 +724,19 @@ function initMap(){
   if(!window.L){el.innerHTML='<div class="map-off">Карта не загрузилась: нет доступа к unpkg или к тайлам. Подбор работает и без неё.</div>';return}
   MAP=L.map(el,{zoomControl:false,attributionControl:true}).setView([52.607,39.57],12);
   L.control.zoom({position:'topright'}).addTo(MAP);
-  const r=reqById(S.req);addBase(MAP,clientOf(r)?.okrug);
+  const r=reqById(S.req);OKR_LAYER=addBase(MAP,clientOf(r)?.okrug,true);
   MLAYER=L.layerGroup().addTo(MAP);
 }
 function divMk(lat,lng,cls,html,size,z){return L.marker([lat,lng],{icon:L.divIcon({className:'',html:`<div class="mk ${cls}">${html}</div>`,iconSize:[size,size],iconAnchor:[size/2,size/2]}),zIndexOffset:z,keyboard:false})}
 function drawMap(r,res,fit){
   const lg=$('#legend');if(lg)lg.innerHTML='<span><i class="lg" style="background:var(--ink);border-radius:3px"></i>Дом клиента</span>'+(res?'<span><i class="lg" style="background:var(--accent)"></i>Рекомендованы, 1–3</span><span><i class="lg" style="background:#fff;border:2px solid var(--accent)"></i>Подходят</span><span><i class="lg" style="background:var(--muted-pin);width:10px;height:10px"></i>Исключены</span>':'<span><i class="lg" style="background:var(--accent-2);width:10px;height:10px"></i>Сиделки, подбор не запущен</span>');
+  if(lg&&res)lg.insertAdjacentHTML('beforeend','<span><i class="lg" style="background:rgba(46,122,92,.32);border:2px solid #2C5B4E;border-radius:3px"></i>Округ, где есть подходящие</span>');
   if(!MAP)return;MLAYER.clearLayers();
   const cl=clientOf(r);const pts=[];
   const okIds=res?res.ok.map(x=>x.c.id):[];
+  const cnt={};if(res)res.ok.forEach(x=>{cnt[x.c.okrug]=(cnt[x.c.okrug]||0)+1});const co=cl?.okrug;
+  if(OKR_LAYER)OKR_LAYER.setStyle(f=>{const k=f.properties.k,n=cnt[k]||0,isC=k===co;return {color:n||isC?'#24584A':'#8B918D',weight:isC?3:n?2.2:1,opacity:n||isC?.95:.55,fillColor:'#2E7A5C',fillOpacity:n?Math.min(.34,.16+.06*n):isC?.07:0}});
+  Object.entries(OKR_LBL).forEach(([k,lm])=>{const n=cnt[k]||0;lm.setIcon(L.divIcon({className:'',html:`<div class="okr-label ${n?'on':''}">${OKR[k].name}${res?`<small>${n?'подходят: '+n:'нет подходящих'}</small>`:''}</div>`,iconSize:[0,0]}))});
   DB.CG.forEach(c=>{
     if(c.lat==null)return;
     const rk=okIds.indexOf(c.id)+1;let mk;
@@ -775,7 +795,7 @@ function condFormHTML(r,form,opt={}){
     <div class="switch">Некурящая сиделка<button type="button" class="tg ${r.prefs.nonSmoker?'on':''}" data-a="f-tg" data-k="prefs.nonSmoker" aria-label="Некурящая" aria-pressed="${!!r.prefs.nonSmoker}"></button></div>
     <div class="switch">Опыт работы от<select class="inp" style="width:140px" data-a="f-set" data-k="prefs.exp" data-num="1">${[0,1,2,3,5,7].map(v=>`<option value="${v}" ${r.prefs.exp===v?'selected':''}>${v?v+' '+yrs(v):'не важно'}</option>`).join('')}</select></div>
   </section>
-  <section class="fs"><div class="field" style="margin:0"><label>Заметки координатора</label><textarea class="inp" rows="3" data-a="f-text" data-k="notes">${esc(r.notes)}</textarea></div></section>
+  <section class="fs"><div class="field" style="margin:0"><label>Заметки менеджера</label><textarea class="inp" rows="3" data-a="f-text" data-k="notes">${esc(r.notes)}</textarea></div></section>
   </fieldset></div>`;
 }
 function refreshMissing(root,o){
@@ -817,7 +837,7 @@ function openAssign(cid){
     <label class="check"><input type="checkbox" id="agree-cg"><div>Сиделка согласна<small>${esc(c.name)} подтвердил${fem(c,'','а')} график и адрес</small></div></label>
     ${LAST.ok.find(x=>x.c.id===cid).warns.map(w=>`<div class="callout warn" style="margin-top:var(--s2)">${icon('triangle-alert')}<div>${esc(w)}</div></div>`).join('')}
   </div>
-  <div class="df" id="assign-foot"><button class="btn" data-a="close">Отмена</button><button class="btn pri" id="assign-go" data-a="assign-go" data-v="${cid}" disabled>Проверить и назначить</button></div>`);
+  <div class="df" id="assign-foot"><button class="btn ghost" data-a="refuse" data-v="${cid}" style="margin-right:auto">Отказ от кандидата</button><button class="btn" data-a="close">Отмена</button><button class="btn pri" id="assign-go" data-a="assign-go" data-v="${cid}" disabled>Проверить и назначить</button></div>`);
   const upd=()=>$('#assign-go').disabled=!($('#agree-client').checked&&$('#agree-cg').checked);
   $('#agree-client').onchange=upd;$('#agree-cg').onchange=upd;
 }
@@ -829,7 +849,7 @@ async function assignGo(cid){
     <li id="v1"><span class="st"></span>Сиделка доступна в нужные дни и часы</li>
     <li id="v2"><span class="st"></span>Нет пересечений с другими назначениями</li>
     <li id="v3"><span class="st"></span>Обязательные условия заявки выполнены</li></ul><div id="v-res" style="margin-top:var(--s4)"></div>`;
-  // учебная имитация: пока шло согласование, другой координатор занял сиделку
+  // учебная имитация: пока шло согласование, другой менеджер занял сиделку
   if(r.conflict&&r.conflict.cg===cid&&!r.conflict.done){c.assign.push({...r.conflict.a});r.conflict.done=true}
   const ev=evaluate(c,r);
   const steps=[['v1',ev.checks.find(k=>k.k==='avail').ok],['v2',ev.checks.find(k=>k.k==='busy').ok],['v3',ev.pass]];
@@ -844,33 +864,65 @@ async function assignGo(cid){
   }
   c.assign.push({req:r.id,client:short(clientOf(r).name),days:[...r.days],from:r.from,to:r.to,start:r.start,end:r.end||null,isNew:true});
   r.status='assigned';r.assigned=cid;r.assignedAt=nowStr();
-  log(r.id,`Назначен${fem(c,'','а')} ${short(c.name)} (кандидат №${rank}). Согласие клиента и сиделки получено`,{kind:'assign',rank});persist();
+  log(r.id,`Назначен${fem(c,'','а')} ${short(c.name)} (кандидат №${rank}). Согласие клиента и сиделки получено`,{kind:'assign',rank,consent:true,det:{cond:condTxt(r),agree:'клиент и сиделка подтвердили по телефону'}});persist();
   const mins=Math.round((new Date(r.assignedAt)-new Date(r.created))/6e4);
   $('#v-res').innerHTML=`<div class="callout ok">${icon('check')}<div><b>Назначение сохранено.</b> Статус заявки «Назначена», занятость ${esc(short(c.name))} обновлена.${mins>0?` От регистрации до назначения ${mins<120?mins+' мин':Math.round(mins/60)+' ч'}.`:''}</div></div>`;
   $('#v-res').insertAdjacentHTML('beforeend',`<div class="rate" id="rate"><div class="xs">Насколько понятны были объяснения рекомендаций по этой заявке?</div><div class="rate-row">${[1,2,3,4,5].map(n=>`<button class="btn sm" data-a="rate" data-v="${n}">${n}</button>`).join('')}<span class="xs muted">1 непонятно, 5 полностью понятно</span></div></div>`);
   $('#assign-foot').innerHTML=`<button class="btn" data-a="go-schedule">Открыть занятость</button><button class="btn pri" data-a="close">Готово</button>`;
   renderRail();
 }
+const REFUSE={client:['Не подошёл опыт или навыки','Не устроили график или условия','Личные предпочтения семьи','Другое'],cg:['Неудобный адрес или дорога','Не устраивает график','Не устраивают условия ухода','Взял(а) другой заказ','Другое']};
+function openRefuse(cid){const c=cgById(cid);S.refBy=S.refBy||'client';
+  $('#assign-body').innerHTML=`<p class="xs muted" style="margin:0 0 var(--s3)">Отказ сохранится в журнале отдельно от замен, ${esc(short(c.name))} не попадёт в повторный подбор по этой заявке.</p>
+    <div class="field"><div class="lab">Кто отказался</div><div class="seg">${[['client','Клиент'],['cg','Сиделка']].map(([k,l])=>`<button type="button" class="${S.refBy===k?'on':''}" data-a="ref-by" data-v="${k}">${l}</button>`).join('')}</div></div>
+    <div class="field"><label for="ref-reason">Причина <em class="need">обязательно</em></label><select class="inp" id="ref-reason"><option value="">Выберите причину</option>${REFUSE[S.refBy].map(x=>`<option>${x}</option>`).join('')}</select></div>
+    <div class="field"><label for="ref-note">Комментарий</label><textarea class="inp" id="ref-note" rows="2" placeholder="Что сказали"></textarea></div>`;
+  $('#assign-foot').innerHTML=`<button class="btn" data-a="choose" data-v="${cid}">Назад</button><button class="btn pri" data-a="refuse-go" data-v="${cid}">Сохранить отказ</button>`}
+function refuseGo(cid){const reason=$('#ref-reason').value;if(!reason){$('#ref-reason').focus();toast('Укажите причину отказа');return}
+  const r=reqById(S.req),c=cgById(cid);const by=S.refBy;const note=$('#ref-note').value.trim();
+  r.excluded.push(cid);r.exReasons=r.exReasons||{};r.exReasons[cid]=(by==='client'?'клиент отказался: ':'сиделка отказалась: ')+reason.toLowerCase();
+  log(r.id,`Отказ ${by==='client'?'клиента от кандидата':'сиделки'} ${short(c.name)}. Причина: ${reason}${note?', '+note:''}`,{kind:'refusal',by,reason,note});
+  r._logged=false;r._why='Повторный подбор после отказа';S.sel=null;closeAll();renderMatch();renderRail();persist();toast('Отказ сохранён, подбор обновлён')}
 function openReplace(){
-  const r=reqById(S.req),c=cgById(r.assigned);
-  const reasons=['Сиделка заболела или не может выйти','Клиент недоволен работой','Несоответствие условиям заявки','Изменились условия у клиента','Сиделка отказалась','Другое'];
-  openModal(`<div class="dh"><div><h3>Замена исполнителя</h3><p>${r.id}, ${esc(clientOf(r).name)}, сейчас ${esc(c.name)}</p></div><button class="btn ghost icon x" data-a="close" aria-label="Закрыть">${icon('x',18)}</button></div>
-  <div class="db-pad">
-    <div class="field"><label for="rep-reason">Причина отмены назначения</label><select class="inp" id="rep-reason"><option value="">Выберите причину</option>${reasons.map(x=>`<option>${x}</option>`).join('')}</select></div>
+  const r=reqById(S.req),c=cgById(r.assigned);S.repType=S.repType||'replace';
+  openModal(`<div class="dh"><div><h3>Отмена или замена</h3><p>${r.id}, ${esc(clientOf(r).name)}, сейчас ${esc(c.name)}</p></div><button class="btn ghost icon x" data-a="close" aria-label="Закрыть">${icon('x',18)}</button></div>
+  <div class="db-pad" id="rep-body"></div>
+  <div class="df"><button class="btn" data-a="close">Закрыть</button><button class="btn pri" data-a="replace-go" id="rep-go"></button></div>`);
+  renderRepBody();
+}
+const REP={replace:{t:'Запрос на замену',btn:'Заменить и подобрать заново',reasons:[['Сиделка заболела или не может выйти','temp'],['Клиент недоволен работой сиделки','client'],['Несоответствие условиям заявки','req'],['Сиделка отказалась продолжать','req'],['Изменились условия у клиента','none'],['Другое','req']]},
+  cancel:{t:'Отмена назначения',btn:'Отменить назначение',reasons:[['Клиент отказался от услуг'],['Госпитализация подопечного'],['Переезд клиента'],['Уход больше не нужен'],['Другое']]}};
+function repHint(){const r=reqById(S.req),c=cgById(r.assigned),n=esc(short(c.name));const t=S.repType;const i=$('#rep-reason')?.value;
+  if(t==='cancel')return 'Заявка получит статус «Отменена», '+n+' освободится. Повторного подбора не будет, история останется в журнале.';
+  const pol=i===''||i==null?null:REP.replace.reasons[+i][1];
+  return pol==='temp'?n+' не попадёт в повторный подбор по этой заявке, для других клиентов остаётся доступн'+fem(c,'ым','ой')+'.'
+    :pol==='client'?n+' больше не будет предлагаться этому клиенту ни по одной заявке.'
+    :pol==='none'?n+' не исключается: после замены откроются условия заявки, обновите их, и подбор пересчитается.'
+    :pol==='req'?n+' не попадёт в повторный подбор по этой заявке.'
+    :'Повторный подбор учтёт причину замены и актуальную занятость.'}
+function renderRepBody(){const t=S.repType,R=REP[t];
+  $('#rep-body').innerHTML=`<div class="field"><div class="lab">Что оформляем</div><div class="seg">${Object.entries(REP).map(([k,v])=>`<button type="button" class="${t===k?'on':''}" data-a="rep-type" data-v="${k}">${v.t}</button>`).join('')}</div></div>
+    <div class="field"><label for="rep-reason">Причина <em class="need">обязательно</em></label><select class="inp" id="rep-reason"><option value="">Выберите причину</option>${R.reasons.map(([x],i)=>`<option value="${i}">${x}</option>`).join('')}</select></div>
     <div class="field"><label for="rep-note">Комментарий</label><textarea class="inp" id="rep-note" rows="2" placeholder="Что произошло и со слов кого"></textarea></div>
-    <div class="switch"><span>Отмена по инициативе клиента</span><button type="button" class="tg" id="rep-client" data-a="tg-local" aria-label="По инициативе клиента"></button></div>
-    <div class="callout info" style="margin-top:var(--s3)">${icon('info')}<div>История сохранится в журнале. ${esc(short(c.name))} не попадёт в повторный подбор по этой заявке.</div></div>
-  </div>
-  <div class="df"><button class="btn" data-a="close">Отмена</button><button class="btn pri" data-a="replace-go">Отменить и подобрать заново</button></div>`);
+    <div class="field"><div class="lab">По чьей инициативе</div><div class="seg" id="rep-by">${[['client','Клиент'],['cg','Сиделка'],['service','Служба']].map(([k,l],i)=>`<button type="button" class="${i===0?'on':''}" data-a="rep-by" data-v="${k}">${l}</button>`).join('')}</div></div>
+    <div class="callout info">${icon('info')}<div id="rep-hint">${repHint()}</div></div>`;
+  $('#rep-go').textContent=R.btn;$('#rep-reason').onchange=()=>{$('#rep-hint').textContent=repHint()};
 }
 function replaceGo(){
-  const reason=$('#rep-reason').value;if(!reason){$('#rep-reason').focus();toast('Укажите причину: без неё замена не сохраняется');return}
-  const r=reqById(S.req),c=cgById(r.assigned);
-  c.assign=c.assign.filter(a=>a.req!==r.id);r.excluded.push(c.id);
-  const byClient=$('#rep-client').classList.contains('on');const note=$('#rep-note').value.trim();
-  log(r.id,`Назначение ${short(c.name)} отменено. Причина: ${reason}${note?', '+note:''}`,{kind:'replace',byClient});
-  r.status='matching';r.assigned=null;r._logged=false;S.sel=null;
-  closeAll();renderMatch();renderRail();persist();toast('Замена оформлена, повторный подбор выполнен');
+  const t=S.repType||'replace',R=REP[t];const i=$('#rep-reason').value;
+  if(i===''){$('#rep-reason').focus();toast('Укажите причину: без неё '+(t==='cancel'?'отмена':'замена')+' не сохраняется');return}
+  const [reason,pol]=R.reasons[+i];const r=reqById(S.req),c=cgById(r.assigned);
+  const by=document.querySelector('#rep-by .on')?.dataset.v||'client';const note=$('#rep-note').value.trim();const byTxt={client:'клиент',cg:'сиделка',service:'служба'}[by];
+  c.assign=c.assign.filter(a=>a.req!==r.id);S.sel=null;
+  if(t==='cancel'){
+    log(r.id,`Отмена назначения ${short(c.name)}, заявка отменена. Причина: ${reason}${note?', '+note:''}. Инициатор: ${byTxt}`,{kind:'cancel',reason,by,note});
+    r.prevAssigned=r.assigned;r.assigned=null;r.status='cancelled';r.cancelledAt=nowStr();
+    closeAll();renderMatch();renderRail();persist();toast('Назначение отменено, причина сохранена');return}
+  if(pol==='temp'||pol==='req'){r.excluded.push(c.id);r.exReasons=r.exReasons||{};r.exReasons[c.id]=(pol==='temp'?'временно не может работать: ':'снят'+fem(c,'','а')+' с заявки: ')+reason.toLowerCase()}
+  if(pol==='client'){const cl=clientOf(r);cl.notWith=cl.notWith||[];if(!cl.notWith.includes(c.id))cl.notWith.push(c.id)}
+  log(r.id,`Запрос на замену: ${short(c.name)}. Причина: ${reason}${note?', '+note:''}. Инициатор: ${byTxt}`,{kind:'replace',reason,by,note});
+  r.status='matching';r.assigned=null;r._logged=false;r._why='Повторный подбор после замены';if(pol==='none')S.condOpen=true;
+  closeAll();renderMatch();renderRail();persist();toast(pol==='none'?'Замена оформлена: обновите условия заявки':'Замена оформлена, повторный подбор выполнен');
 }
 
 /* ============ карточка сиделки ============ */
@@ -959,7 +1011,7 @@ function closeAll(){if(MINI){MINI=killMap(MINI);MINI_MK=null}$('#modal').classLi
 /* ============ заявки ============ */
 function renderRequests(){
   const tabs=[['active','В работе'],['assigned','Назначены'],['closed','Закрыты'],['all','Все']];
-  const list=DB.REQ.filter(r=>S.listTab==='all'||(S.listTab==='active'?!['assigned','closed'].includes(r.status):r.status===S.listTab));
+  const list=DB.REQ.filter(r=>S.listTab==='all'||(S.listTab==='active'?!['assigned','closed','cancelled'].includes(r.status):S.listTab==='closed'?['closed','cancelled'].includes(r.status):r.status===S.listTab));
   $('#view').innerHTML=`<div class="page">
     <div class="page-h"><div><h1>Заявки</h1><p>От регистрации до назначения сиделки</p></div>
     <div class="act"><button class="btn pri" data-a="req-new">${icon('plus')}Новая заявка</button></div></div>
@@ -1156,26 +1208,44 @@ function renderSchedule(){
 
 /* ============ журнал ============ */
 function renderLog(){
-  const matches=DB.LOG.filter(l=>l.kind==='match');
-  const ms=matches.map(l=>l.ms).sort((a,b)=>a-b);const med=ms.length?ms[Math.floor(ms.length/2)]:0;
-  const assigns=DB.LOG.filter(l=>l.kind==='assign');const top3=assigns.filter(l=>l.rank<=3).length;
-  const blocked=DB.LOG.filter(l=>l.kind==='blocked').length;
-  const repl=DB.LOG.filter(l=>l.kind==='replace');
-  const nA=assigns.length;
-  const rates=DB.LOG.filter(l=>l.kind==='rating').map(l=>l.val);const avgR=rates.length?rates.reduce((a,b)=>a+b,0)/rates.length:null;
+  const L_=DB.LOG,med=a=>{if(!a.length)return null;const b=[...a].sort((x,y)=>x-y);return b[Math.floor(b.length/2)]};
+  const pct=(a,b)=>b?Math.round(a/b*100):null,P=v=>v==null?'—':v+'%';
+  const M=L_.filter(l=>l.kind==='match'),MR=M.filter(l=>l.rematch),AU=M.filter(l=>l.det&&l.det.comply!=null);
+  const A=L_.filter(l=>l.kind==='assign'),CR=L_.filter(l=>l.kind==='replace'||l.kind==='cancel'),RF=L_.filter(l=>l.kind==='refusal');
+  const rates=L_.filter(l=>l.kind==='rating').map(l=>l.val);const avgR=rates.length?rates.reduce((a,b)=>a+b,0)/rates.length:null;
+  const blocked=L_.filter(l=>l.kind==='blocked').length;
+  let ovl=0;DB.CG.forEach(c=>{for(let x=0;x<c.assign.length;x++)for(let y=x+1;y<c.assign.length;y++){const a=c.assign[x],b=c.assign[y];if(datesMeet(a,b)&&a.days.some(d=>b.days.includes(d))&&a.from<b.to&&b.from<a.to)ovl++}});
+  const asg=DB.REQ.filter(r=>r.status==='assigned'),cons=asg.filter(r=>{const c=cgById(r.assigned);return c&&c.assign.some(a=>a.req===r.id)&&L_.some(l=>l.kind==='assign'&&l.req===r.id)}).length;
+  const ms=med(M.map(l=>l.ms)),msR=med(MR.map(l=>l.ms)),mx=M.length?Math.max(...M.map(l=>l.ms)):null;
+  const k=(t,v,g,ok)=>`<div class="card kpi"><div class="k">${t}</div><div class="v">${v}</div><div class="g ${ok==null?'':ok?'ok':'warn'}">${g}</div></div>`;
+  const vComply=pct(AU.filter(l=>l.det.comply).length,AU.length),vFull=pct(AU.filter(l=>l.det.complete).length,AU.length),vFields=pct(M.filter(l=>l.complete!==false).length,M.length);
+  const vCons=pct(A.filter(l=>l.consent).length,A.length),vWhy=pct(CR.filter(l=>l.reason).length,CR.length),vSync=pct(cons,asg.length);
   $('#view').innerHTML=`<div class="page">
-    <div class="page-h"><div><h1>Журнал и показатели</h1><p>Переходы статусов, кандидаты, причины отказов и замен. Показатели считаются по журналу.</p></div></div>
+    <div class="page-h"><div><h1>Журнал и показатели</h1><p>Запуски подбора с условиями и выданными кандидатами, назначения, отказы, отмены и замены. Показатели считаются по журналу.</p></div></div>
     <div class="kpis">
-      <div class="card kpi"><div class="k">Медианное время подбора</div><div class="v">${fms(med)} мс</div><div class="g ok">цель не дольше 5 с, подборов: ${matches.length}</div></div>
-      <div class="card kpi"><div class="k">Выбор из первых трёх</div><div class="v">${nA?Math.round(top3/nA*100):0}%</div><div class="g ${nA&&top3/nA<.8?'warn':'ok'}">цель от 80%, назначений: ${nA}</div></div>
-      <div class="card kpi"><div class="k">Понятность рекомендаций</div><div class="v">${avgR==null?'—':avgR.toFixed(1).replace('.',',')+' из 5'}</div><div class="g ${avgR!=null&&avgR<4?'warn':avgR!=null?'ok':''}">цель от 4 из 5, оценок: ${rates.length}</div></div>
-      <div class="card kpi"><div class="k">Пересекающихся назначений</div><div class="v">0</div><div class="g ok">предотвращено при проверке: ${blocked}</div></div>
-      <div class="card kpi"><div class="k">Замен исполнителя</div><div class="v">${repl.length}</div><div class="g">по инициативе клиента: ${repl.filter(l=>l.byClient).length}</div></div>
+      ${k('Время подбора, медиана',ms==null?'—':fms(ms)+' мс',`цель не дольше 5 с, максимум ${mx==null?'—':fms(mx)+' мс'}`,ms==null?null:mx<5000)}
+      ${k('Повторный подбор, медиана',msR==null?'—':fms(msR)+' мс',`цель не дольше 5 с, повторных: ${MR.length}`,msR==null?null:msR<5000)}
+      ${k('Соответствие обязательным условиям',P(vComply),`цель 100%, проверено подборов: ${AU.length}`,vComply==null?null:vComply===100)}
+      ${k('Полнота выдачи',P(vFull),'цель 100%: ни один подходящий кандидат не потерян',vFull==null?null:vFull===100)}
+      ${k('Обязательные поля перед подбором',P(vFields),'цель 100%: подбор не запускается без них',vFields==null?null:vFields===100)}
+      ${k('Согласие клиента и сиделки',P(vCons),`цель 100%, назначений: ${A.length}`,vCons==null?null:vCons===100)}
+      ${k('Пересекающихся назначений',ovl,`цель 0, предотвращено при проверке: ${blocked}`,ovl===0)}
+      ${k('Причины отмен и замен',P(vWhy),`цель 100%; отмен ${CR.filter(l=>l.kind==='cancel').length}, замен ${CR.filter(l=>l.kind==='replace').length}, отказов ${RF.length}`,vWhy==null?null:vWhy===100)}
+      ${k('Назначение отражено везде',P(vSync),'статус заявки, календарь занятости и журнал',vSync==null?null:vSync===100)}
+      ${k('Понятность рекомендаций',avgR==null?'—':avgR.toFixed(1).replace('.',',')+' из 5',`цель от 4 из 5, оценок: ${rates.length}`,avgR==null?null:avgR>=4)}
     </div>
     <div class="card tw"><table class="t"><thead><tr><th>Время</th><th>Заявка</th><th>Событие</th><th>Кто</th></tr></thead><tbody>
-    ${[...DB.LOG].reverse().map(l=>`<tr ${l.req!=='—'?`data-a="open-req" data-v="${l.req}"`:''}><td style="white-space:nowrap">${ftime(l.t)}</td><td><b>${l.req}</b></td><td>${esc(l.ev)}${l.kind==='match'&&l.ms!=null?` <span class="muted xs">(${fms(l.ms)} мс)</span>`:''}</td><td class="muted">${l.who}</td></tr>`).join('')}
+    ${L_.map((l,idx)=>[l,idx]).reverse().map(([l,idx])=>{const more=l.det||l.reason;return `<tr ${l.req!=='—'?`data-a="open-req" data-v="${l.req}"`:''}><td style="white-space:nowrap">${ftime(l.t)}</td><td><b>${l.req}</b></td><td>${esc(l.ev)}${l.kind==='match'&&l.ms!=null?` <span class="muted xs">(${fms(l.ms)} мс)</span>`:''}${more?` <button class="lnk" data-a="log-x" data-v="${idx}">подробнее</button>`:''}</td><td class="muted">${l.who}</td></tr>${more?`<tr class="log-d" id="logd-${idx}" hidden><td></td><td colspan="3">${logDet(l)}</td></tr>`:''}`}).join('')}
     </tbody></table></div></div>`;
 }
+function logDet(l){const d=l.det||{};const row=(a,b)=>`<dt>${a}</dt><dd>${b}</dd>`;let h='';
+  if(l.kind==='match'){
+    if(d.at){const t0=new Date(d.at);const f=x=>x.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+','+String(x.getMilliseconds()).padStart(3,'0');h+=row('Запуск и завершение',`${f(t0)} → ${f(new Date(t0.getTime()+l.ms))}`)}
+    h+=row('Условия заявки',esc(d.cond||'—'))+row('Выданы кандидаты',d.rec&&d.rec.length?d.rec.map(esc).join('<br>'):'нет подходящих')+row('Исключены',`${d.ex} из ${d.total}`)
+     +row('Проверка выдачи',`соответствие условиям: ${d.comply?'да':'нет, лишних '+d.bad}; полнота: ${d.complete?'да':'нет, пропущено '+d.lost}`)}
+  else if(l.kind==='assign'){h+=row('Согласие',l.consent?esc(d.agree||'клиент и сиделка согласны'):'нет')+(d.cond?row('Условия',esc(d.cond)):'')+(l.rank?row('Место в рекомендациях','№'+l.rank):'')}
+  else{h+=row('Тип',{refusal:'Отказ',replace:'Запрос на замену',cancel:'Отмена назначения'}[l.kind]||'—')+row('Причина',esc(l.reason))+(l.by?row('Инициатор',{client:'клиент',cg:'сиделка',service:'служба'}[l.by]):'')+(l.note?row('Комментарий',esc(l.note)):'')}
+  return `<dl class="kv log-kv">${h}</dl>`}
 
 /* ============ сценарии демонстрации ============ */
 const SCEN=[
@@ -1222,11 +1292,17 @@ document.addEventListener('click',e=>{
     case'card':openCard(v);break;
     case'choose':openAssign(v);break;
     case'assign-go':assignGo(v);break;
-    case'rematch':{const r=reqById(S.req);if(missingFields(r).length)break;const res=runMatch(r);log(r.id,`Подбор обновлён: ${res.ok.length} кандидат${plural(res.ok.length)}`,{who:'Система',kind:'match',ms:res.ms});runLive();toast('Подбор обновлён по актуальной занятости');break}
-    case'rematch-close':{closeAll();S.sel=null;const r=reqById(S.req);const res=runMatch(r);log(r.id,`Подбор обновлён: ${res.ok.length} кандидат${plural(res.ok.length)}`,{who:'Система',kind:'match',ms:res.ms});renderMatch();persist();toast('Подбор обновлён: занятая сиделка исключена');break}
+    case'rematch':{const r=reqById(S.req);if(missingFields(r).length)break;const res=runMatch(r);logMatch(r,res,'Подбор обновлён');runLive();toast('Подбор обновлён по актуальной занятости');break}
+    case'rematch-close':{closeAll();S.sel=null;const r=reqById(S.req);const res=runMatch(r);logMatch(r,res,'Подбор обновлён');renderMatch();persist();toast('Подбор обновлён: занятая сиделка исключена');break}
     case'toggle-ex':S.showEx=!S.showEx;runLive();break;
     case'replace':openReplace();break;
     case'replace-go':replaceGo();break;
+    case'rep-type':S.repType=v;renderRepBody();break;
+    case'rep-by':t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));break;
+    case'refuse':openRefuse(v);break;
+    case'ref-by':{S.refBy=v;const cid=document.querySelector('[data-a="refuse-go"]').dataset.v;openRefuse(cid);break}
+    case'refuse-go':refuseGo(v);break;
+    case'log-x':{e.stopPropagation();const d=$('#logd-'+v);if(d)d.hidden=!d.hidden;t.textContent=d&&!d.hidden?'скрыть':'подробнее';break}
     case'go-schedule':{const rr=reqById(S.req);if(rr&&rr.start)S.week=mondayOf(rr.start);go('schedule');break}
     case'rate':{const n=+v;log(S.req,`Оценка понятности рекомендаций: ${n} из 5`,{kind:'rating',val:n});persist();$('#rate').innerHTML=`<div class="xs" style="color:var(--ok)">Оценка ${n} из 5 сохранена в журнале</div>`;break}
     case'week':S.week=v==='0'?mondayOf(TODAY_S):addDay(S.week||mondayOf(TODAY_S),+v);renderSchedule();break;
